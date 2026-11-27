@@ -1,41 +1,61 @@
-#!/usr/local/bin/python3
+#!/usr/bin/env python3
 
-import os
-import platform
-from colorama import *
-import time
+import sys
+
+from colorama import Fore, Style, init
 from modules import banner
 from modules import gnt
 
-while True:
-  banner.Oscar_Banner()
-  banner.listoption()
+
+def _pause():
   try:
-    get_option = input(Fore.LIGHTWHITE_EX+"\n Oscar > " )
-    if get_option == "1":
-      gnt.win_payload()
-    elif get_option == "2":
+    input(Fore.LIGHTMAGENTA_EX + "\n\n Back To The Menu ( Press Enter ... ) ")
+  except (EOFError, KeyboardInterrupt):
+    pass
+
+
+def show_linux_note():
+  banner.Oscar_Banner()
+  print(Fore.RED + "\n We are currently developing for Linux; at the moment, only Windows is supported.")
+
+
+def show_help():
+  banner.Oscar_Banner()
+  print(Fore.LIGHTWHITE_EX + "\n Help > README.md in the project root")
+  print(Fore.RED + "\n Developer > Arash Abraham")
+  print(Fore.YELLOW + "\n GitHub > https://github.com/arash-abraham")
+  print(Fore.LIGHTCYAN_EX + "\n Reverse-shell listener: python Payloads/listeners/listener.py 0.0.0.0 4444")
+  print(Fore.LIGHTCYAN_EX + " (or the Ruby one:    ruby Payloads/listeners/listener.rb 0.0.0.0 4444)")
+
+
+def main():
+  init()  # make ANSI colors work in the classic Windows console
+  while True:
+    banner.Oscar_Banner()
+    banner.listoption()
+    try:
+      option = input(Fore.LIGHTWHITE_EX + "\n Oscar > ").strip()
+    except (KeyboardInterrupt, EOFError):
+      option = "5"
+
+    if option == "1":
+      gnt.win_keylogger()
+    elif option == "2":
+      gnt.win_reverse_shell()
+    elif option == "3":
+      show_linux_note()
+      _pause()
+    elif option == "4":
+      show_help()
+      _pause()
+    elif option == "5":
+      print(Fore.RED + "\n\n Good By Bro ... " + Style.RESET_ALL)
+      sys.exit(0)
+    else:
       banner.Oscar_Banner()
-      time.sleep(0.2)
-      print(Fore.RED+" We are currently developing for Linux; at the moment, only Windows is supported.")
-      input(Fore.LIGHTMAGENTA_EX+ "\n\n Back To The Menu ( Press Enter ... ) ")
-    elif get_option == "3":
-      banner.Oscar_Banner()
-      time.sleep(0.2)
-      print(Fore.LIGHTWHITE_EX+"\n Help > Directory /Ocar/README.md")
-      time.sleep(0.2)
-      print(Fore.RED + "\n Develper > Arash Abraham")
-      time.sleep(0.2)
-      print(Fore.YELLOW + "\n GitHub > https://github.com/arash-abraham")
-      time.sleep(0.2)
-      input(Fore.LIGHTMAGENTA_EX+ "\n\n Back To The Menu ( Press Enter ... ) ")
-    elif get_option == "4":
-      print(Fore.RED+"\n\n Good By Bro ... "+Style.RESET_ALL)
-      exit()
-    elif get_option != "1" or "2" or "3" or "4":
-        banner.Oscar_Banner()
-        print(Fore.LIGHTCYAN_EX+" Please select one of the desired options"+Style.RESET_ALL)
-        input(Fore.LIGHTMAGENTA_EX+ "\n Back To The Menu ( Press Enter ... ) ")
-  except KeyboardInterrupt:
-      print(Fore.RED+"\n\n Good By Bro ... "+Style.RESET_ALL)
-      exit()
+      print(Fore.LIGHTCYAN_EX + " Please select one of the desired options" + Style.RESET_ALL)
+      _pause()
+
+
+if __name__ == "__main__":
+  main()
