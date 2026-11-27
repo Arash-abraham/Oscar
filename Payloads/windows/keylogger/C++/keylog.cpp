@@ -11,6 +11,9 @@
 #include <chrono>
 #include <sstream>
 #include <iomanip>
+#include <map>
+#include <utility>
+#include <cctype>
 
 #ifdef _WIN32
 #include <lmcons.h>
